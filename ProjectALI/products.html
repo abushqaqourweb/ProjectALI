@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتجات | خضار وفواكه</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">خضار وفواكه<span>طازج كل يوم</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="products.html" class="active">المنتجات</a></li>
+      <li><a href="cart.html">السلة</a></li>
+      <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+    <a href="cart.html" class="nav-cart-btn">
+      <span class="cart-badge"></span>
+      🛒 السلة
+    </a>
+    <button class="nav-hamburger" aria-label="قائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <ul>
+    <li><a href="index.html">🏠 الرئيسية</a></li>
+    <li><a href="products.html">🛍️ المنتجات</a></li>
+    <li><a href="cart.html">🛒 السلة</a></li>
+    <li><a href="contact.html">📞 تواصل معنا</a></li>
+  </ul>
+</div>
+<div class="toast-container"></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <h1>🛍️ جميع المنتجات</h1>
+  <p>تصفح مجموعتنا الكاملة من الفواكه والخضروات الطازجة</p>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section">
+  <div class="container">
+    <div class="products-controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث عن منتج..." />
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">🌿 الكل</button>
+        <button class="filter-tab" data-filter="fruits">🍎 فواكه</button>
+        <button class="filter-tab" data-filter="veggies">🥦 خضروات</button>
+        <button class="filter-tab" data-filter="offers">🎁 عروض</button>
+      </div>
+    </div>
+
+    <div class="products-grid mt-24" id="productsGrid"></div>
+    <div class="no-results" id="noResults">
+      <div style="font-size:3rem; margin-bottom:12px;">😔</div>
+      لا توجد منتجات تطابق بحثك
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-icon">🌿</div>
+          <div class="logo-text">خضار وفواكه</div>
+        </div>
+        <p>نقدم لكم أطيب وأطزج الفواكه والخضروات مباشرة من المزرعة إلى مائدتكم.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="products.html">المنتجات</a></li>
+          <li><a href="cart.html">السلة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>التواصل</h4>
+        <ul>
+          <li><a href="tel:+218910000000">📞 091 000 0000</a></li>
+          <li><a href="https://wa.me/218910000000">💬 واتساب</a></li>
+          <li><a href="#">📍 طرابلس، ليبيا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 خضار وفواكه — جميع الحقوق محفوظة</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/218910000000" target="_blank" class="whatsapp-float" title="تواصل عبر واتساب">💬</a>
+<script src="script.js"></script>
+</body>
+</html>

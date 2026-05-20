@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السلة | خضار وفواكه</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">خضار وفواكه<span>طازج كل يوم</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="products.html">المنتجات</a></li>
+      <li><a href="cart.html" class="active">السلة</a></li>
+      <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+    <a href="cart.html" class="nav-cart-btn">
+      <span class="cart-badge"></span>
+      🛒 السلة
+    </a>
+    <button class="nav-hamburger" aria-label="قائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <ul>
+    <li><a href="index.html">🏠 الرئيسية</a></li>
+    <li><a href="products.html">🛍️ المنتجات</a></li>
+    <li><a href="cart.html">🛒 السلة</a></li>
+    <li><a href="contact.html">📞 تواصل معنا</a></li>
+  </ul>
+</div>
+<div class="toast-container"></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <h1>🛒 سلة المشتريات</h1>
+  <p>راجع طلبك وأرسله عبر واتساب بنقرة واحدة</p>
+</div>
+
+<div class="container">
+
+  <!-- CART EMPTY STATE -->
+  <div class="cart-empty" id="cartEmpty">
+    <div class="empty-icon">🛒</div>
+    <h3>السلة فارغة!</h3>
+    <p>لم تضف أي منتجات بعد، ابدأ التسوق الآن</p>
+    <a href="products.html" class="btn-green">🛍️ تصفح المنتجات</a>
+  </div>
+
+  <!-- CART CONTENT -->
+  <div id="cartContent" style="display:none">
+    <div class="cart-layout">
+
+      <!-- LEFT: Items -->
+      <div class="cart-items-section">
+        <div class="cart-section-title">
+          🧺 المنتجات المختارة
+          <span style="font-size:0.9rem; color:var(--gray-mid); font-weight:400;" id="cartItemCount"></span>
+        </div>
+        <div id="cartItemsContainer"></div>
+
+        <div style="margin-top:16px;">
+          <a href="products.html" style="color:var(--green-main); font-weight:600; font-size:0.95rem; display:inline-flex; align-items:center; gap:6px;">
+            ← إضافة المزيد من المنتجات
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Summary + Form -->
+      <div class="order-summary">
+        <div class="summary-title">📋 ملخص الطلب</div>
+        <div id="summaryItems"></div>
+        <div class="summary-row total">
+          <span>المجموع الكلي</span>
+          <span class="total-price" id="cartTotal">0</span>
+        </div>
+
+        <form class="order-form" id="orderForm" onsubmit="return false;">
+          <div style="margin: 24px 0 16px; font-weight:700; color:var(--green-dark); font-size:1rem;">
+            📝 بيانات التوصيل
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">👤 الاسم الكامل *</label>
+            <input type="text" id="customerName" placeholder="أدخل اسمك الكامل" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">📞 رقم الهاتف *</label>
+            <input type="tel" id="customerPhone" placeholder="09x xxx xxxx" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerAddress">📍 العنوان *</label>
+            <textarea id="customerAddress" placeholder="أدخل عنوانك بالتفصيل..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="customerNotes">📝 ملاحظات (اختياري)</label>
+            <textarea id="customerNotes" placeholder="أي ملاحظات إضافية للطلب..." style="min-height:60px;"></textarea>
+          </div>
+
+          <button type="submit" class="whatsapp-btn" onclick="sendWhatsAppOrder()">
+            💬 إرسال الطلب عبر واتساب
+          </button>
+          <p style="text-align:center; font-size:0.78rem; color:var(--gray-mid); margin-top:10px;">
+            سيتم فتح واتساب تلقائياً مع تفاصيل طلبك
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-icon">🌿</div>
+          <div class="logo-text">خضار وفواكه</div>
+        </div>
+        <p>نقدم لكم أطيب وأطزج الفواكه والخضروات مباشرة من المزرعة إلى مائدتكم.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="products.html">المنتجات</a></li>
+          <li><a href="cart.html">السلة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>التواصل</h4>
+        <ul>
+          <li><a href="tel:+218910000000">📞 091 000 0000</a></li>
+          <li><a href="https://wa.me/218910000000">💬 واتساب</a></li>
+          <li><a href="#">📍 طرابلس، ليبيا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 خضار وفواكه — جميع الحقوق محفوظة</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/218910000000" target="_blank" class="whatsapp-float" title="تواصل عبر واتساب">💬</a>
+<script src="script.js"></script>
+</body>
+</html>
